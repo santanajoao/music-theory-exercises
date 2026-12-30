@@ -1,0 +1,85 @@
+import { type ChangeEvent, type SubmitEvent, useEffect, useState } from "react";
+import { normalizeAnswer } from "@/features/exercises/normalize-answer";
+import { formatNoteInput } from "../format-note-input";
+import { NOTE_FEEDBACK } from "../note-feedback";
+import {
+  DIRECTION,
+  drawQuestion,
+  getNaturalNoteSymbol,
+  isNonNaturalNote,
+  type NaturalNoteOrderQuestion,
+} from "./question";
+
+export const NATURAL_NOTE_FEEDBACK = {
+  ...NOTE_FEEDBACK,
+  NOT_NATURAL: "not-natural",
+} as const;
+
+type NaturalNoteFeedback =
+  (typeof NATURAL_NOTE_FEEDBACK)[keyof typeof NATURAL_NOTE_FEEDBACK];
+
+export function useNaturalNoteOrder() {
+  const [question, setQuestion] = useState<NaturalNoteOrderQuestion | null>(null);
+  const [answer, setAnswer] = useState("");
+  const [feedback, setFeedback] = useState<NaturalNoteFeedback>(NATURAL_NOTE_FEEDBACK.IDLE);
+  const isBefore = question?.direction === DIRECTION.BEFORE;
+  const isCorrect = feedback === NATURAL_NOTE_FEEDBACK.CORRECT;
+  const isIncorrect = feedback === NATURAL_NOTE_FEEDBACK.INCORRECT;
+  const isRevealed = feedback === NATURAL_NOTE_FEEDBACK.REVEALED;
+
+  useEffect(() => {
+    setQuestion(drawQuestion());
+  }, []);
+
+  function handleNextQuestion() {
+    setAnswer("");
+    setQuestion(drawQuestion());
+    setFeedback(NATURAL_NOTE_FEEDBACK.IDLE);
+  }
+
+  function handleAnswerChange(event: ChangeEvent<HTMLInputElement>) {
+    setAnswer(formatNoteInput(event.currentTarget));
+  }
+
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!question || isCorrect || isRevealed) return;
+
+    const normalizedAnswer = normalizeAnswer(answer);
+    if (!normalizedAnswer) return;
+
+    const submittedSymbol = getNaturalNoteSymbol(normalizedAnswer);
+    if (!submittedSymbol) {
+      const invalidNoteFeedback = isNonNaturalNote(normalizedAnswer)
+        ? NATURAL_NOTE_FEEDBACK.NOT_NATURAL
+        : NATURAL_NOTE_FEEDBACK.INVALID;
+      setFeedback(invalidNoteFeedback);
+      return;
+    }
+
+    if (submittedSymbol === question.answer.symbol) {
+      setFeedback(NATURAL_NOTE_FEEDBACK.CORRECT);
+      return;
+    }
+
+    setFeedback(NATURAL_NOTE_FEEDBACK.INCORRECT);
+  }
+
+  function revealAnswer() {
+    if (isIncorrect) setFeedback(NATURAL_NOTE_FEEDBACK.REVEALED);
+  }
+
+  return {
+    question,
+    isBefore,
+    feedback,
+    isCorrect,
+    isIncorrect,
+    isRevealed,
+    answer,
+    handleAnswerChange,
+    handleSubmit,
+    handleNextQuestion,
+    revealAnswer,
+  };
+}

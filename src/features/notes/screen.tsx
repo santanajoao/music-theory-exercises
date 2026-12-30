@@ -7,7 +7,7 @@ const exercises = [
     title: "Nota antes ou depois",
     description:
       "Descubra qual nota natural vem imediatamente antes ou depois de uma nota sorteada.",
-    href: ROUTES.PREVIOUS_OR_NEXT_NOTE,
+    href: ROUTES.NATURAL_NOTE_ORDER,
     icon: ArrowLeftRight,
     example: (
       <>
@@ -23,7 +23,7 @@ const exercises = [
     title: "Tom e semitom",
     description:
       "Encontre a nota que está um tom ou um semitom acima ou abaixo da nota sorteada.",
-    href: ROUTES.WHOLE_OR_HALF_STEP,
+    href: ROUTES.TONE_AND_SEMITONE,
     icon: MoveVertical,
     example: (
       <>
