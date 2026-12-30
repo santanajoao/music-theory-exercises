@@ -132,6 +132,14 @@ As fontes são configuradas em `src/app/layout.tsx`; os tokens de fonte usados
 pelo Tailwind estão em `src/app/globals.css`. Ao mudar a tipografia, atualizar
 esses dois arquivos juntos.
 
+## Tamanhos de referência para celular
+
+- Use `text-2xl` (24 px) com `font-bold` para o título principal das telas.
+- Use `p-4` (16 px) para o espaçamento interno dos cards.
+
+Adote esses valores como ponto de partida nas próximas telas. Ajuste conforme
+a legibilidade e a hierarquia do conteúdo.
+
 ## Regras de aplicação
 
 - Use tokens semânticos do tema nas interfaces, como `bg-background`,

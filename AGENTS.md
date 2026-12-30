@@ -25,6 +25,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - Projete o app web para uso no celular. Em telas maiores, mantenha a mesma composição e centralize a área de conteúdo.
 - Faça o conteúdo ocupar a largura disponível nas telas menores, com espaçamento lateral, e aplique uma largura máxima em um layout ou contêiner compartilhado.
+- Prefira os tamanhos da escala do Tailwind para texto, ícones, espaçamento e dimensões. Quando não houver valor exato, escolha o tamanho acima ou abaixo considerando a legibilidade, a hierarquia visual e o espaço disponível no celular. Use um valor arbitrário só quando as opções da escala prejudicarem o resultado.
 
 ## Rotas e organização das telas
 
