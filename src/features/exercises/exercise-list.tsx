@@ -5,15 +5,19 @@ import { buttonVariants } from "@/components/ui/button";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
-type Exercise = {
+interface Exercise {
   title: string;
   description: string;
   href: string;
   icon: LucideIcon;
   example: ReactNode;
-};
+}
 
-export function NoteChip({ children }: { children: ReactNode }) {
+interface NoteChipProps {
+  children: ReactNode;
+}
+
+export function NoteChip({ children }: NoteChipProps) {
   return (
     <code className="rounded-md border border-border bg-card px-2 py-1 text-sm text-card-foreground">
       {children}
@@ -21,13 +25,12 @@ export function NoteChip({ children }: { children: ReactNode }) {
   );
 }
 
-export function ExerciseList({
-  title,
-  exercises,
-}: {
+interface ExerciseListProps {
   title: string;
   exercises: readonly Exercise[];
-}) {
+}
+
+export function ExerciseList({ title, exercises }: ExerciseListProps) {
   return (
     <main className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 pt-8 pb-6">
       <header className="flex items-center gap-4">
