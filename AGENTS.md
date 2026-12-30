@@ -20,9 +20,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - Resolva a necessidade atual com código simples, claro e fácil de localizar, entender, alterar e evoluir. Separe as responsabilidades para que mudanças nas regras fiquem concentradas onde fazem sentido.
 - Adote abstrações e bibliotecas quando simplificarem um caso concreto. Considere a facilidade de desenvolver, manter e evoluir com elas.
+- Em TypeScript, prefira `interface` para descrever objetos, incluindo props de componentes. Use `type` quando precisar de recursos como uniões (`|`), interseções (`&`) ou tipos derivados de constantes, como `NoteFeedback`.
 
 ## Interface mobile
 
+- Antes de criar ou alterar UI, consulte o [catálogo oficial do shadcn/ui](https://ui.shadcn.com/docs/components). Reutilize os componentes já instalados. Quando houver um componente adequado no catálogo, instale e use a versão compatível com o projeto se ela simplificar a implementação ou melhorar a consistência.
 - Projete o app web para uso no celular. Em telas maiores, mantenha a mesma composição e centralize a área de conteúdo.
 - Faça o conteúdo ocupar a largura disponível nas telas menores, com espaçamento lateral, e aplique uma largura máxima em um layout ou contêiner compartilhado.
 - Prefira os tamanhos da escala do Tailwind para texto, ícones, espaçamento e dimensões. Quando não houver valor exato, escolha o tamanho acima ou abaixo considerando a legibilidade, a hierarquia visual e o espaço disponível no celular. Use um valor arbitrário só quando as opções da escala prejudicarem o resultado.
@@ -32,6 +34,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Mantenha todo `src/app/**/page.tsx` como Server Component. Use o arquivo da rota para declarar os metadados e renderizar o componente de tela importado.
 - Implemente a interface em um componente de tela separado, como `LoginScreen`. Agrupe a tela e os arquivos específicos da funcionalidade em sua própria pasta. Crie subpastas como `components/`, `schemas/` e `actions/` conforme forem necessárias.
 - Separe lógica de UI nos componentes interativos: coloque estado, efeitos, integração com formulários e handlers em um hook do componente (como `useLoginForm`) e mantenha o componente focado na renderização. O componente pode tratar detalhes de UI, como renderização condicional e composição visual.
+- No JSX, só deixe um handler inline se for uma chamada direta e simples que caiba em uma linha, como `onClick={() => callFn(id)}` ou `onSomething={(_, value) => callFn(value)}`. Se precisar de condições ou de vários passos, extraia uma função nomeada e passe a referência, como `onSubmit={handleSubmit}`.
 - Mantenha o hook específico ao lado do componente que o usa (ex.: `components/login-form/login-form.tsx` e `use-login-form.ts`), sem barrel export (`index.ts`). Hooks reutilizáveis entre componentes ou features ficam em uma pasta `hooks/`.
 - Templates e páginas temporárias de teste podem usar uma estrutura mínima e manter a interface no próprio `page.tsx`.
 
