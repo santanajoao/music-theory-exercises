@@ -148,6 +148,11 @@ variar entre perguntas para praticar o reconhecimento das formas.
 
 #### Configuração e andamento
 
+- Neste exercício, as escolhas ficam em memória ao navegar entre a configuração
+  e a prática. Ao abrir a prática diretamente ou recarregar a página, a sessão
+  começa no modo **Automático**, com tempo **Médio (5 segundos por acorde)**.
+  **Incluir acidentes** e **Incluir acordes diminutos e aumentados** começam
+  desligadas.
 - O conjunto inicial usa acordes maiores e menores com fundamentais naturais.
 - A pessoa pode ativar **Incluir acordes diminutos e aumentados**. As duas
   qualidades são ativadas juntas.
