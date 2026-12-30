@@ -1,18 +1,19 @@
 import { ArrowRight, EighthNote, Piano } from "lucide-react";
 import Link from "next/link";
+import { ROUTES } from "@/lib/routes";
 
 const themes = [
   {
     title: "Notas",
     description: "Memorize a ordem das notas e intervalos de tom e semitom.",
-    href: "/notas",
+    href: ROUTES.NOTES,
     icon: EighthNote,
   },
   {
     title: "Acordes",
     description:
       "Monte acordes variados e treine a troca entre cifras no seu ritmo.",
-    href: "/acordes",
+    href: ROUTES.CHORDS,
     icon: Piano,
   },
 ];
