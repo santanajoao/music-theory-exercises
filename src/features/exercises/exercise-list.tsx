@@ -30,7 +30,7 @@ export function ExerciseList({
 }) {
   return (
     <main className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 pt-8 pb-6">
-      <header className="flex items-start gap-4">
+      <header className="flex items-center gap-4">
         <Link
           href={ROUTES.THEME_LIST}
           aria-label="Voltar para os temas"
@@ -38,10 +38,7 @@ export function ExerciseList({
         >
           <ArrowLeft aria-hidden="true" />
         </Link>
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-          <p className="text-sm text-muted-foreground">Escolha um exercício.</p>
-        </div>
+        <h1 className="text-xl font-bold tracking-tight">{title}</h1>
       </header>
 
       <ul className="grid gap-4">
