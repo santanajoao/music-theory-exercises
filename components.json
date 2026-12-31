@@ -13,11 +13,11 @@
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {
-    "components": "@/components",
-    "utils": "@/lib/utils",
-    "ui": "@/components/ui",
-    "lib": "@/lib",
-    "hooks": "@/hooks"
+    "components": "@/modules/shadcn",
+    "utils": "@/modules/shadcn/lib/utils",
+    "ui": "@/modules/shadcn/ui",
+    "lib": "@/modules/shadcn/lib",
+    "hooks": "@/modules/shadcn/hooks"
   },
   "menuColor": "default",
   "menuAccent": "subtle",

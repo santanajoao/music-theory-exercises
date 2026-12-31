@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ChordPracticeSettingsScreen } from "@/features/chords/practice-settings/screen";
+import { ChordPracticeSettingsScreen } from "@/modules/chords/build-and-play/settings/screen";
 
 export const metadata: Metadata = {
   title: "Configurar | Montar e tocar acordes",

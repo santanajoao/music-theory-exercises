@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NoteExercisesScreen } from "@/features/notes/screen";
+import { NoteExercisesScreen } from "@/modules/notes/screen";
 
 export const metadata: Metadata = {
   title: "Notas | Exercícios",

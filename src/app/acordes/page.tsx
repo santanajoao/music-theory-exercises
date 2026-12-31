@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ChordExercisesScreen } from "@/features/chords/screen";
+import { ChordExercisesScreen } from "@/modules/chords/screen";
 
 export const metadata: Metadata = {
   title: "Acordes | Exercícios",

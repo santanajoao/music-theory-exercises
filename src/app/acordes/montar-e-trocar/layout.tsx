@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ChordPracticeProvider } from "@/features/chords/practice-provider";
+import { ChordPracticeProvider } from "@/modules/chords/build-and-play/practice-context";
 
 interface Props {
   children: ReactNode;

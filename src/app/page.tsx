@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ExerciseThemesScreen } from "@/features/exercise-themes/screen";
+import { ExerciseThemesScreen } from "@/modules/exercise-themes/screen";
 
 export const metadata: Metadata = {
   title: "Temas | Teoria musical",
