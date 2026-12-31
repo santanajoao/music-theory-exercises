@@ -20,7 +20,7 @@ import { useNoteOnGuitar } from "./use-note-on-guitar";
 
 const ERROR_MESSAGES = {
   [NOTE_FEEDBACK.INVALID]:
-    "Ops, essa não parece ser uma nota. Confira o que você digitou.",
+    "Ops, essa não parece ser uma nota aceita. Confira o que você digitou.",
   [NOTE_FEEDBACK.INCORRECT]:
     "Resposta incorreta. Tente outra vez ou veja a resposta.",
   [NOTE_FEEDBACK.IDLE]: null,
@@ -73,10 +73,13 @@ export function NoteOnGuitarScreen() {
         aria-busy={!question}
         className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 text-card-foreground shadow-xs"
       >
-        <Badge variant="outline" className="w-fit border-primary/40 text-primary">
-          <Music2 aria-hidden="true" data-icon="inline-start" />
-          1ª a 5ª casa
-        </Badge>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="outline" className="w-fit border-primary/40 text-primary">
+            <Music2 aria-hidden="true" data-icon="inline-start" />
+            1ª a 7ª casa
+          </Badge>
+          <span className="text-xs text-muted-foreground">Afinação padrão (E A D G B E)</span>
+        </div>
         <div className="flex flex-col gap-3 rounded-lg bg-muted p-4">
           <GuitarFretboard
             mode="exercise"

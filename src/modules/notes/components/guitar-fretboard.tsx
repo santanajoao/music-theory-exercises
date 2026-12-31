@@ -16,11 +16,31 @@ const STRING_THICKNESS = [
   "h-[1.5px]",
 ] as const;
 
+const LOW_E_STRING_THICKNESS = "h-[2.25px]";
+
+const EXERCISE_STRING_THICKNESS = [
+  "h-px",
+  "h-[1.25px]",
+  "h-[1.5px]",
+  "h-[1.75px]",
+  "h-[2px]",
+  LOW_E_STRING_THICKNESS,
+] as const;
+
+const HIGHLIGHTED_STRING_THICKNESS = LOW_E_STRING_THICKNESS;
+
+const PREVIEW_FRETS = [1, 2, 3, 4, 5] as const;
+const FRET_MARKERS = new Set([3, 5, 7]);
+
 export function GuitarFretboard({ stringIndex, fret, mode }: GuitarFretboardProps) {
   const isExercise = mode === "exercise";
+  const frets = isExercise ? GUITAR_FRETS : PREVIEW_FRETS;
   const showDot = stringIndex !== undefined && fret !== undefined;
+  const isOpenString = fret === 0;
   const description = showDot
-    ? `Nota destacada na corda ${stringIndex + 1}, casa ${fret}, contando de cima para baixo.`
+    ? isOpenString
+      ? `Nota destacada na corda ${stringIndex + 1} solta, contando de cima para baixo.`
+      : `Nota destacada na corda ${stringIndex + 1}, casa ${fret}, contando de cima para baixo.`
     : undefined;
 
   return (
@@ -33,22 +53,56 @@ export function GuitarFretboard({ stringIndex, fret, mode }: GuitarFretboardProp
       >
         <div className={cn("shrink-0 rounded-sm bg-card-foreground", isExercise ? "w-2" : "w-1.5")} />
         <div className="relative flex-1 overflow-hidden rounded-r-sm border border-l-0 border-border bg-card">
-          <div className="absolute inset-0 grid grid-cols-5 divide-x divide-card-foreground/25">
-            {GUITAR_FRETS.map((fretNumber) => (
+          <div
+            className={cn(
+              "absolute inset-0 grid divide-x divide-card-foreground/25",
+              isExercise ? "grid-cols-7" : "grid-cols-5",
+            )}
+          >
+            {frets.map((fretNumber) => (
               <div key={fretNumber} />
             ))}
           </div>
-          <div className="absolute inset-0 grid grid-rows-6 items-center">
-            {GUITAR_STRINGS.map((guitarString, index) => (
-              <div
-                key={`${guitarString.name}-${index}`}
-                className={cn("w-full bg-card-foreground", STRING_THICKNESS[index])}
-              />
-            ))}
-          </div>
-          {showDot && (
+          {isExercise && (
             <div
-              className="absolute inset-0 grid grid-cols-5 grid-rows-6 place-items-center"
+              className="pointer-events-none absolute inset-0 grid grid-cols-7 place-items-center"
+              aria-hidden="true"
+            >
+              {frets.map((fretNumber) => (
+                <div key={fretNumber} className="flex h-full items-center justify-center">
+                  {FRET_MARKERS.has(fretNumber) && (
+                    <div className="size-3 rounded-full bg-card-foreground/15" />
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="absolute inset-0 grid grid-rows-6 items-center">
+            {GUITAR_STRINGS.map((guitarString, index) => {
+              const isHighlightedString = isOpenString && stringIndex === index;
+
+              return (
+                <div
+                  key={`${guitarString.name}-${index}`}
+                  data-string-index={index}
+                  data-highlighted={isHighlightedString || undefined}
+                  className={cn(
+                    "w-full",
+                    isHighlightedString ? "bg-primary" : "bg-card-foreground",
+                    isHighlightedString
+                      ? HIGHLIGHTED_STRING_THICKNESS
+                      : (isExercise ? EXERCISE_STRING_THICKNESS : STRING_THICKNESS)[index],
+                  )}
+                />
+              );
+            })}
+          </div>
+          {showDot && !isOpenString && (
+            <div
+              className={cn(
+                "absolute inset-0 grid grid-rows-6 place-items-center",
+                isExercise ? "grid-cols-7" : "grid-cols-5",
+              )}
               aria-hidden="true"
             >
               <div
