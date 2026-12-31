@@ -11,7 +11,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Prática de teoria musical",
+  title: "Exercícios de teoria musical",
   description: "Exercícios de teoria musical.",
 };
 

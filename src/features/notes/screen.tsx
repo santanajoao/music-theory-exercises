@@ -4,7 +4,7 @@ import { ROUTES } from "@/lib/routes";
 
 const exercises = [
   {
-    title: "Nota antes ou depois",
+    title: "Ordem das notas naturais",
     description:
       "Descubra qual nota natural vem imediatamente antes ou depois de uma nota sorteada.",
     href: ROUTES.NATURAL_NOTE_ORDER,
@@ -20,7 +20,7 @@ const exercises = [
     ),
   },
   {
-    title: "Tom e semitom",
+    title: "Suba ou desça um tom ou semitom",
     description:
       "Encontre a nota que está um tom ou um semitom acima ou abaixo da nota sorteada.",
     href: ROUTES.TONE_AND_SEMITONE,
@@ -37,5 +37,5 @@ const exercises = [
 ];
 
 export function NoteExercisesScreen() {
-  return <ExerciseList title="Notas › Exercícios" exercises={exercises} />;
+  return <ExerciseList title="Notas" exercises={exercises} />;
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { NaturalNoteOrderScreen } from "@/features/notes/natural-note-order/screen";
 
 export const metadata: Metadata = {
-  title: "Nota antes ou depois | Prática de teoria musical",
+  title: "Ordem das notas naturais | Exercício",
 };
 
 export default function NaturalNoteOrderPage() {

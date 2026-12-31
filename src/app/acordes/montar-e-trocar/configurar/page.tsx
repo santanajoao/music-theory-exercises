@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ChordPracticeSettingsScreen } from "@/features/chords/practice-settings/screen";
 
 export const metadata: Metadata = {
-  title: "Configurar prática de acordes | Prática de teoria musical",
+  title: "Configurar | Montar e tocar acordes",
 };
 
 export default function BuildAndSwitchChordsSettingsPage() {

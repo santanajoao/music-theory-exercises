@@ -59,7 +59,7 @@ export function NaturalNoteOrderScreen() {
         >
           <ArrowLeft aria-hidden="true" />
         </Link>
-        <h1 className="text-xl font-bold tracking-tight">Nota antes ou depois</h1>
+        <h1 className="text-xl font-bold tracking-tight">Ordem das notas naturais</h1>
       </header>
 
       <section

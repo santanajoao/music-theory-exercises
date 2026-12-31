@@ -35,9 +35,9 @@ até agora são:
 
 | Tema | Exercício | O que pratica |
 | --- | --- | --- |
-| Notas | Nota anterior ou seguinte | Recuperar a ordem das notas naturais |
-| Notas | Tom ou semitom acima ou abaixo | Encontrar uma nota a partir de uma distância e direção |
-| Acordes | Montar e trocar acordes | Tocar acordes sorteados e mudar entre eles |
+| Notas | Ordem das notas naturais | Recuperar a ordem das notas naturais |
+| Notas | Suba ou desça um tom ou semitom | Encontrar uma nota a partir de uma distância e direção |
+| Acordes | Montar e tocar acordes | Tocar acordes sorteados e mudar entre eles |
 
 ### Itens musicais
 
@@ -77,7 +77,7 @@ português ou a cifra correspondente.
 
 O significado de certo/errado deve aparecer em texto ou ícone além da cor.
 
-### Exercício: nota anterior ou seguinte
+### Exercício: ordem das notas naturais
 
 #### Objetivo
 
@@ -109,7 +109,7 @@ Este exercício é sobre a ordem dos nomes das notas naturais. O passo pode ser
 um tom ou um semitom conforme as notas vizinhas; a pergunta não pede uma
 distância fixa.
 
-### Exercício: tom ou semitom acima ou abaixo
+### Exercício: suba ou desça um tom ou semitom
 
 #### Objetivo
 
@@ -129,7 +129,7 @@ clareza se quer um tom ou semitom e em qual direção.
 
 ## Tema Acordes
 
-### Exercício: montar e trocar acordes
+### Exercício: montar e tocar acordes
 
 #### Objetivo
 

@@ -4,9 +4,9 @@ import { ROUTES } from "@/lib/routes";
 
 const exercises = [
   {
-    title: "Montar e trocar acordes",
+    title: "Montar e tocar acordes",
     description:
-      "Monte e toque acordes sorteados e treine a troca entre cifras no seu ritmo.",
+      "Monte e toque acordes sorteados no seu ritmo. Pratique a formação dos acordes, a digitação e a troca entre eles.",
     href: ROUTES.BUILD_AND_SWITCH_CHORDS_SETTINGS,
     icon: Piano,
     example: (
@@ -24,5 +24,5 @@ const exercises = [
 ];
 
 export function ChordExercisesScreen() {
-  return <ExerciseList title="Acordes › Exercícios" exercises={exercises} />;
+  return <ExerciseList title="Acordes" exercises={exercises} />;
 }

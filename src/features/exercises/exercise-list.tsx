@@ -41,7 +41,12 @@ export function ExerciseList({ title, exercises }: ExerciseListProps) {
         >
           <ArrowLeft aria-hidden="true" />
         </Link>
-        <h1 className="text-xl font-bold tracking-tight">{title}</h1>
+        <div>
+          <h1 className="text-xl font-bold tracking-tight">{title}</h1>
+          <p className="text-sm text-muted-foreground">
+            Escolha um exercício para praticar.
+          </p>
+        </div>
       </header>
 
       <ul className="grid gap-4">

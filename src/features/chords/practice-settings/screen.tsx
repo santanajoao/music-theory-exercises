@@ -86,8 +86,8 @@ export function ChordPracticeSettingsScreen() {
           <ArrowLeft aria-hidden="true" />
         </Link>
         <div>
-          <h1 className="text-xl font-bold tracking-tight">Configurar prática</h1>
-          <p className="text-sm text-muted-foreground">Montar e trocar acordes</p>
+          <h1 className="text-xl font-bold tracking-tight">Configurar exercício</h1>
+          <p className="text-sm text-muted-foreground">Montar e tocar acordes</p>
         </div>
       </header>
 

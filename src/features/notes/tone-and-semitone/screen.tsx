@@ -68,7 +68,7 @@ export function ToneAndSemitoneScreen() {
         >
           <ArrowLeft aria-hidden="true" />
         </Link>
-        <h1 className="text-xl font-bold tracking-tight">Tom e semitom</h1>
+        <h1 className="text-xl font-bold tracking-tight">Suba ou desça um tom ou semitom</h1>
       </header>
 
       <section

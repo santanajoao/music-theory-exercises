@@ -24,11 +24,11 @@ export function ChordPracticeScreen() {
         >
           <ArrowLeft aria-hidden="true" />
         </Link>
-        <h1 className="grow text-xl font-bold tracking-tight">Montar e trocar acordes</h1>
+        <h1 className="grow text-xl font-bold tracking-tight">Montar e tocar acordes</h1>
         <Link
           href={ROUTES.BUILD_AND_SWITCH_CHORDS_SETTINGS}
-          aria-label="Ajustar prática"
-          title="Ajustar prática"
+          aria-label="Configurar exercício"
+          title="Configurar exercício"
           className={buttonVariants({ variant: "outline", size: "icon-lg" })}
         >
           <Settings aria-hidden="true" />
