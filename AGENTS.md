@@ -44,6 +44,14 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Prefira manter páginas e layouts como Server Components. Use geração estática (SSG) quando o conteúdo puder ser preparado sem dados da requisição. Use renderização no servidor por requisição (SSR) quando a resposta depender de dados como a sessão do usuário.
 - Use Client Components nas partes que precisam de interatividade, estado local ou APIs do navegador. Um formulário interativo pode compor tanto uma página pré-renderizada quanto uma página renderizada por requisição.
 
+## Testes
+
+- Priorize testes E2E com Playwright. O objetivo é verificar tarefas completas do ponto de vista de quem usa o app, como navegar, responder e receber feedback ou configurar e praticar um exercício.
+- Interaja pelo navegador como a pessoa faria. Use locators como `getByRole` e `getByLabel`, com os nomes definidos na interface. Verifique resultados visíveis e use o build de produção para os fluxos E2E.
+- Use Vitest em ambiente Node para regras e funções determinísticas que mereçam cobertura isolada, como combinações e casos de borda difíceis de reproduzir pela interface. Dê preferência ao E2E quando o que importa é o comportamento percebido por quem usa o app.
+- Mantenha os testes independentes. Em fluxos com sorteio ou cronômetro, controle apenas o necessário para reproduzir o cenário e use as esperas do Playwright para mudanças observáveis na interface.
+- Coloque testes E2E em `tests/e2e/` e testes unitários `*.test.ts` ao lado do código que cobrem. Mantenha os imports de testes e de suas dependências restritos às suítes e às configurações dos runners.
+
 ## Variáveis de ambiente
 
 - Nunca leia arquivos `.env` reais (`.env`, `.env.local`, etc.). Para verificar configuração, consulte apenas nomes de variáveis ou arquivos de exemplo (`.env.example`).
