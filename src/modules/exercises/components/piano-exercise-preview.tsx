@@ -13,7 +13,7 @@ export function PianoExercisePreview({
 }: PianoExercisePreviewProps) {
   return (
     <>
-      <div className="isolate grid h-10 w-36 grid-cols-7 divide-x divide-border overflow-hidden rounded-sm border border-border bg-card">
+      <div className="isolate grid h-10 w-36 shrink-0 grid-cols-7 divide-x divide-border overflow-hidden rounded-sm border border-border bg-card">
         {WHITE_KEYS.map((note) => (
           <div
             key={note}
@@ -23,7 +23,7 @@ export function PianoExercisePreview({
             )}
           >
             {WHITE_KEYS_WITH_SHARP.has(note) && (
-              <div className="absolute top-0 right-0 z-10 h-6 w-2.5 translate-x-1/2 rounded-b-sm bg-foreground" />
+              <div className="absolute top-0 right-0 z-10 h-6 w-2.5 translate-x-1/2 rounded-b-xs bg-foreground" />
             )}
           </div>
         ))}
