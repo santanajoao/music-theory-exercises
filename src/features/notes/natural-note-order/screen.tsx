@@ -30,6 +30,7 @@ export function NaturalNoteOrderScreen() {
     isCorrect,
     isIncorrect,
     isRevealed,
+    isAnswerKnown,
     answer,
     handleAnswerChange,
     handleSubmit,
@@ -38,10 +39,14 @@ export function NaturalNoteOrderScreen() {
   } = useNaturalNoteOrder();
 
   const DirectionIcon = isBefore ? ArrowLeft : ArrowRight;
+  const directionLabel = isBefore ? "Antes" : "Depois";
+  const questionText = question
+    ? `Qual nota vem ${directionLabel.toLowerCase()} de ${question.reference}?`
+    : "";
   const errorMessage = ERROR_MESSAGES[feedback];
   const hasError = errorMessage !== null;
   const expected = question
-    ? `${question.answer.name} (${question.answer.symbol})`
+    ? `${question.answer.name} (${question.answer.notation})`
     : "";
 
   return (
@@ -66,7 +71,7 @@ export function NaturalNoteOrderScreen() {
         <div className={cn("flex flex-wrap gap-1", !question && "invisible")}>
           <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 px-2 py-1 text-xs font-medium text-primary">
             <DirectionIcon aria-hidden="true" className="size-3" />
-            {isBefore ? "Antes" : "Depois"}
+            {directionLabel}
           </span>
         </div>
         <div className="flex w-full flex-col gap-2 rounded-lg bg-muted p-5 text-center">
@@ -74,8 +79,7 @@ export function NaturalNoteOrderScreen() {
             {question?.reference ?? "?"}
           </span>
           <p className="min-h-5 text-sm text-muted-foreground">
-            {question &&
-              `Qual nota vem ${isBefore ? "antes" : "depois"} de ${question.reference}?`}
+            {questionText}
           </p>
         </div>
       </section>
@@ -101,7 +105,7 @@ export function NaturalNoteOrderScreen() {
               aria-invalid={hasError}
               required
               disabled={!question}
-              readOnly={isCorrect || isRevealed}
+              readOnly={isAnswerKnown}
               className={cn(
                 "h-11 px-3",
                 isCorrect && "border-green-700 dark:border-green-400",
@@ -117,7 +121,7 @@ export function NaturalNoteOrderScreen() {
           expected={expected}
         />
 
-        {isCorrect || isRevealed ? (
+        {isAnswerKnown ? (
           <Button
             ref={(button) => button?.focus()}
             type="button"

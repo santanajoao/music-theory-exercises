@@ -5,7 +5,7 @@ import { NOTE_FEEDBACK } from "../note-feedback";
 import {
   DIRECTION,
   drawQuestion,
-  getNaturalNoteSymbol,
+  getNaturalNoteNotation,
   isNonNaturalNote,
   type NaturalNoteOrderQuestion,
 } from "./question";
@@ -27,6 +27,8 @@ export function useNaturalNoteOrder() {
   const isIncorrect = feedback === NATURAL_NOTE_FEEDBACK.INCORRECT;
   const isRevealed = feedback === NATURAL_NOTE_FEEDBACK.REVEALED;
 
+  const isAnswerKnown = isCorrect || isRevealed;
+
   useEffect(() => {
     setQuestion(drawQuestion());
   }, []);
@@ -43,13 +45,13 @@ export function useNaturalNoteOrder() {
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!question || isCorrect || isRevealed) return;
+    if (!question || isAnswerKnown) return;
 
     const normalizedAnswer = normalizeAnswer(answer);
     if (!normalizedAnswer) return;
 
-    const submittedSymbol = getNaturalNoteSymbol(normalizedAnswer);
-    if (!submittedSymbol) {
+    const submittedNotation = getNaturalNoteNotation(normalizedAnswer);
+    if (!submittedNotation) {
       const invalidNoteFeedback = isNonNaturalNote(normalizedAnswer)
         ? NATURAL_NOTE_FEEDBACK.NOT_NATURAL
         : NATURAL_NOTE_FEEDBACK.INVALID;
@@ -57,7 +59,7 @@ export function useNaturalNoteOrder() {
       return;
     }
 
-    if (submittedSymbol === question.answer.symbol) {
+    if (submittedNotation === question.answer.notation) {
       setFeedback(NATURAL_NOTE_FEEDBACK.CORRECT);
       return;
     }
@@ -76,6 +78,7 @@ export function useNaturalNoteOrder() {
     isCorrect,
     isIncorrect,
     isRevealed,
+    isAnswerKnown,
     answer,
     handleAnswerChange,
     handleSubmit,

@@ -5,7 +5,7 @@ import { NOTE_FEEDBACK, type NoteFeedback } from "../note-feedback";
 import {
   DIRECTION,
   drawQuestion,
-  getChromaticNoteSymbol,
+  getSemitoneIndexForAnswer,
   type ToneAndSemitoneQuestion,
 } from "./question";
 
@@ -17,6 +17,8 @@ export function useToneAndSemitone() {
   const isCorrect = feedback === NOTE_FEEDBACK.CORRECT;
   const isIncorrect = feedback === NOTE_FEEDBACK.INCORRECT;
   const isRevealed = feedback === NOTE_FEEDBACK.REVEALED;
+
+  const isAnswerKnown = isCorrect || isRevealed;
 
   useEffect(() => {
     setQuestion(drawQuestion());
@@ -34,19 +36,18 @@ export function useToneAndSemitone() {
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!question || isCorrect || isRevealed) return;
+    if (!question || isAnswerKnown) return;
 
     const normalizedAnswer = normalizeAnswer(answer);
     if (!normalizedAnswer) return;
 
-    const submittedSymbol = getChromaticNoteSymbol(normalizedAnswer);
-    if (!submittedSymbol) {
+    const submittedSemitoneIndex = getSemitoneIndexForAnswer(normalizedAnswer);
+    if (submittedSemitoneIndex === undefined) {
       setFeedback(NOTE_FEEDBACK.INVALID);
       return;
     }
 
-    const expectedSymbol = getChromaticNoteSymbol(normalizeAnswer(question.answer.symbol));
-    if (submittedSymbol === expectedSymbol) {
+    if (submittedSemitoneIndex === question.answerSemitoneIndex) {
       setFeedback(NOTE_FEEDBACK.CORRECT);
       return;
     }
@@ -65,6 +66,7 @@ export function useToneAndSemitone() {
     isCorrect,
     isIncorrect,
     isRevealed,
+    isAnswerKnown,
     answer,
     handleAnswerChange,
     handleSubmit,

@@ -27,9 +27,9 @@ const ERROR_MESSAGES = {
 
 function formatExpectedAnswer(question: ToneAndSemitoneQuestion) {
   const { answer, alternateAnswer } = question;
-  const preferred = `${answer.name} (${answer.symbol})`;
+  const preferred = `${answer.name} (${answer.notation})`;
   if (!alternateAnswer) return preferred;
-  return `${preferred} ou ${alternateAnswer.name} (${alternateAnswer.symbol})`;
+  return `${preferred} ou ${alternateAnswer.name} (${alternateAnswer.notation})`;
 }
 
 export function ToneAndSemitoneScreen() {
@@ -40,6 +40,7 @@ export function ToneAndSemitoneScreen() {
     isCorrect,
     isIncorrect,
     isRevealed,
+    isAnswerKnown,
     answer,
     handleAnswerChange,
     handleSubmit,
@@ -49,6 +50,10 @@ export function ToneAndSemitoneScreen() {
 
   const DirectionIcon = isUp ? ArrowUp : ArrowDown;
   const distanceLabel = question?.semitones === 1 ? "1 semitom" : "1 tom";
+  const directionLabel = isUp ? "Acima" : "Abaixo";
+  const questionText = question
+    ? `Qual nota está ${distanceLabel} ${directionLabel.toLowerCase()} de ${question.reference}?`
+    : "";
   const errorMessage = ERROR_MESSAGES[feedback];
   const hasError = errorMessage !== null;
   const expected = question ? formatExpectedAnswer(question) : "";
@@ -80,7 +85,7 @@ export function ToneAndSemitoneScreen() {
           )}
           <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 px-2 py-1 text-xs font-medium text-primary">
             <DirectionIcon aria-hidden="true" className="size-3" />
-            {isUp ? "Acima" : "Abaixo"}
+            {directionLabel}
           </span>
         </div>
         <div className="flex w-full flex-col gap-2 rounded-lg bg-muted p-5 text-center">
@@ -88,8 +93,7 @@ export function ToneAndSemitoneScreen() {
             {question?.reference ?? "?"}
           </span>
           <p className="min-h-5 text-sm text-muted-foreground">
-            {question &&
-              `Qual nota está ${distanceLabel} ${isUp ? "acima" : "abaixo"} de ${question.reference}?`}
+            {questionText}
           </p>
         </div>
       </section>
@@ -115,7 +119,7 @@ export function ToneAndSemitoneScreen() {
               aria-invalid={hasError}
               required
               disabled={!question}
-              readOnly={isCorrect || isRevealed}
+              readOnly={isAnswerKnown}
               className={cn(
                 "h-11 px-3",
                 isCorrect && "border-green-700 dark:border-green-400",
@@ -131,7 +135,7 @@ export function ToneAndSemitoneScreen() {
           expected={expected}
         />
 
-        {isCorrect || isRevealed ? (
+        {isAnswerKnown ? (
           <Button
             ref={(button) => button?.focus()}
             type="button"

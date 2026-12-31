@@ -1,5 +1,5 @@
 import { normalizeAnswer } from "@/features/exercises/normalize-answer";
-import { pickRandom } from "@/lib/pick-random";
+import { pickRandom, pickRandomIndex } from "@/lib/pick-random";
 import { pickRandomNoteLabel } from "../pick-random-note-label";
 
 export const DIRECTION = {
@@ -9,32 +9,38 @@ export const DIRECTION = {
 
 type Direction = (typeof DIRECTION)[keyof typeof DIRECTION];
 
-interface NoteSpelling {
+interface NoteNotation {
   name: string;
-  symbol: string;
+  notation: string;
 }
 
-export interface ToneAndSemitoneQuestion {
+interface AnswerNotations {
+  answer: NoteNotation;
+  alternateAnswer?: NoteNotation;
+}
+
+export interface ToneAndSemitoneQuestion extends AnswerNotations {
   direction: Direction;
   semitones: number;
   reference: string;
-  answer: NoteSpelling;
-  alternateAnswer?: NoteSpelling;
+  answerSemitoneIndex: number;
 }
 
-const CHROMATIC_NOTES: [NoteSpelling, ...NoteSpelling[]][] = [
-  [{ name: "Dó", symbol: "C" }, { name: "Si#", symbol: "B#" }],
-  [{ name: "Dó#", symbol: "C#" }, { name: "Réb", symbol: "Db" }],
-  [{ name: "Ré", symbol: "D" }],
-  [{ name: "Ré#", symbol: "D#" }, { name: "Mib", symbol: "Eb" }],
-  [{ name: "Mi", symbol: "E" }, { name: "Fáb", symbol: "Fb" }],
-  [{ name: "Fá", symbol: "F" }, { name: "Mi#", symbol: "E#" }],
-  [{ name: "Fá#", symbol: "F#" }, { name: "Solb", symbol: "Gb" }],
-  [{ name: "Sol", symbol: "G" }],
-  [{ name: "Sol#", symbol: "G#" }, { name: "Láb", symbol: "Ab" }],
-  [{ name: "Lá", symbol: "A" }],
-  [{ name: "Lá#", symbol: "A#" }, { name: "Sib", symbol: "Bb" }],
-  [{ name: "Si", symbol: "B" }, { name: "Dób", symbol: "Cb" }],
+type NoteNotations = readonly [NoteNotation, ...NoteNotation[]];
+
+const CHROMATIC_NOTES: readonly NoteNotations[] = [
+  [{ name: "Dó", notation: "C" }, { name: "Si#", notation: "B#" }],
+  [{ name: "Dó#", notation: "C#" }, { name: "Réb", notation: "Db" }],
+  [{ name: "Ré", notation: "D" }],
+  [{ name: "Ré#", notation: "D#" }, { name: "Mib", notation: "Eb" }],
+  [{ name: "Mi", notation: "E" }, { name: "Fáb", notation: "Fb" }],
+  [{ name: "Fá", notation: "F" }, { name: "Mi#", notation: "E#" }],
+  [{ name: "Fá#", notation: "F#" }, { name: "Solb", notation: "Gb" }],
+  [{ name: "Sol", notation: "G" }],
+  [{ name: "Sol#", notation: "G#" }, { name: "Láb", notation: "Ab" }],
+  [{ name: "Lá", notation: "A" }],
+  [{ name: "Lá#", notation: "A#" }, { name: "Sib", notation: "Bb" }],
+  [{ name: "Si", notation: "B" }, { name: "Dób", notation: "Cb" }],
 ];
 
 function normalizeNote(value: string) {
@@ -44,53 +50,75 @@ function normalizeNote(value: string) {
     .replace(/♭|bemol/gu, "b");
 }
 
-const noteSymbols = new Map(
-  CHROMATIC_NOTES.flatMap(([primary, ...alternatives]) =>
-    [primary, ...alternatives].flatMap<[string, string]>(({ name, symbol }) => [
-      [normalizeAnswer(name), primary.symbol],
-      [normalizeAnswer(symbol), primary.symbol],
-    ]),
-  ),
-);
+const semitoneIndexByAnswer = new Map<string, number>();
 
+for (const [semitoneIndex, notations] of CHROMATIC_NOTES.entries()) {
+  for (const { name, notation } of notations) {
+    semitoneIndexByAnswer.set(normalizeAnswer(name), semitoneIndex);
+    semitoneIndexByAnswer.set(normalizeAnswer(notation), semitoneIndex);
+  }
+}
+
+// Flat = bemol.
 function prefersFlat(
-  reference: NoteSpelling,
+  reference: NoteNotation,
   direction: Direction,
   semitones: number,
 ) {
-  if (reference.symbol.endsWith("b")) return true;
-  if (reference.symbol.endsWith("#")) return false;
+  if (reference.notation.endsWith("b")) return true;
+  if (reference.notation.endsWith("#")) return false;
   if (semitones === 1) return direction === DIRECTION.UP;
   return direction === DIRECTION.DOWN;
 }
 
+function pickReferenceNotation([primary, alternate]: NoteNotations) {
+  if (alternate && primary.notation.endsWith("#")) {
+    return pickRandom([primary, alternate]);
+  }
+
+  return primary;
+}
+
+function getAnswerNotations(
+  [primary, alternate]: NoteNotations,
+  preferFlat: boolean,
+): AnswerNotations {
+  if (!alternate || !primary.notation.endsWith("#")) {
+    return { answer: primary };
+  }
+
+  if (preferFlat) {
+    return { answer: alternate, alternateAnswer: primary };
+  }
+
+  return { answer: primary, alternateAnswer: alternate };
+}
+
 export function drawQuestion(): ToneAndSemitoneQuestion {
-  const count = CHROMATIC_NOTES.length;
-  const index = Math.floor(Math.random() * count);
+  const noteCount = CHROMATIC_NOTES.length;
+  const referenceIndex = pickRandomIndex(noteCount);
   const semitones = pickRandom([1, 2]);
   const direction = pickRandom([DIRECTION.UP, DIRECTION.DOWN]);
   const offset = direction === DIRECTION.UP ? semitones : -semitones;
-  const [reference, alternativeReference] = CHROMATIC_NOTES[index];
-  const [answer, alternateAnswer] =
-    CHROMATIC_NOTES[(index + offset + count) % count];
+  const answerSemitoneIndex = (referenceIndex + offset + noteCount) % noteCount;
 
-  const spelling =
-    reference.symbol.includes("#") && alternativeReference
-      ? pickRandom([reference, alternativeReference])
-      : reference;
-
-  const preferFlat = prefersFlat(spelling, direction, semitones);
-  const flatAnswer = answer.symbol.endsWith("#") ? alternateAnswer : undefined;
+  const reference = pickReferenceNotation(CHROMATIC_NOTES[referenceIndex]);
+  const preferFlat = prefersFlat(reference, direction, semitones);
+  const { answer, alternateAnswer } = getAnswerNotations(
+    CHROMATIC_NOTES[answerSemitoneIndex],
+    preferFlat,
+  );
 
   return {
     direction,
     semitones,
-    reference: pickRandomNoteLabel(spelling),
-    answer: preferFlat && flatAnswer ? flatAnswer : answer,
-    alternateAnswer: preferFlat && flatAnswer ? answer : flatAnswer,
+    reference: pickRandomNoteLabel(reference),
+    answerSemitoneIndex,
+    answer,
+    alternateAnswer,
   };
 }
 
-export function getChromaticNoteSymbol(answer: string) {
-  return noteSymbols.get(normalizeNote(answer));
+export function getSemitoneIndexForAnswer(answer: string) {
+  return semitoneIndexByAnswer.get(normalizeNote(answer));
 }

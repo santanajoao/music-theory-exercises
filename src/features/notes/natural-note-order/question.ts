@@ -1,5 +1,5 @@
 import { normalizeAnswer } from "@/features/exercises/normalize-answer";
-import { pickRandom } from "@/lib/pick-random";
+import { pickRandom, pickRandomIndex } from "@/lib/pick-random";
 import { pickRandomNoteLabel } from "../pick-random-note-label";
 
 export const DIRECTION = {
@@ -11,7 +11,7 @@ type Direction = (typeof DIRECTION)[keyof typeof DIRECTION];
 
 interface NaturalNote {
   name: string;
-  symbol: string;
+  notation: string;
 }
 
 export interface NaturalNoteOrderQuestion {
@@ -21,34 +21,34 @@ export interface NaturalNoteOrderQuestion {
 }
 
 const naturalNotes: NaturalNote[] = [
-  { name: "Dó", symbol: "C" },
-  { name: "Ré", symbol: "D" },
-  { name: "Mi", symbol: "E" },
-  { name: "Fá", symbol: "F" },
-  { name: "Sol", symbol: "G" },
-  { name: "Lá", symbol: "A" },
-  { name: "Si", symbol: "B" },
+  { name: "Dó", notation: "C" },
+  { name: "Ré", notation: "D" },
+  { name: "Mi", notation: "E" },
+  { name: "Fá", notation: "F" },
+  { name: "Sol", notation: "G" },
+  { name: "Lá", notation: "A" },
+  { name: "Si", notation: "B" },
 ];
 
 export function drawQuestion(): NaturalNoteOrderQuestion {
-  const count = naturalNotes.length;
-  const index = Math.floor(Math.random() * count);
+  const noteCount = naturalNotes.length;
+  const referenceIndex = pickRandomIndex(noteCount);
   const direction = pickRandom([DIRECTION.BEFORE, DIRECTION.AFTER]);
   const offset = direction === DIRECTION.BEFORE ? -1 : 1;
-  const reference = naturalNotes[index];
-  const answer = naturalNotes[(index + offset + count) % count];
+  const answerIndex = (referenceIndex + offset + noteCount) % noteCount;
+  const reference = naturalNotes[referenceIndex];
 
   return {
     direction,
     reference: pickRandomNoteLabel(reference),
-    answer,
+    answer: naturalNotes[answerIndex],
   };
 }
 
-const naturalNoteSymbols = new Map(
-  naturalNotes.flatMap<[string, string]>(({ name, symbol }) => [
-    [normalizeAnswer(name), symbol],
-    [normalizeAnswer(symbol), symbol],
+const naturalNoteNotationByAnswer = new Map(
+  naturalNotes.flatMap<[string, string]>(({ name, notation }) => [
+    [normalizeAnswer(name), notation],
+    [normalizeAnswer(notation), notation],
   ]),
 );
 
@@ -60,6 +60,6 @@ export function isNonNaturalNote(value: string) {
   return nonNaturalAnswer.test(compactValue);
 }
 
-export function getNaturalNoteSymbol(answer: string) {
-  return naturalNoteSymbols.get(answer);
+export function getNaturalNoteNotation(answer: string) {
+  return naturalNoteNotationByAnswer.get(answer);
 }

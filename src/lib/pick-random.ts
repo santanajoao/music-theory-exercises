@@ -1,4 +1,7 @@
-export function pickRandom<const Item>(options: readonly [Item, ...Item[]]) {
-  const index = Math.floor(Math.random() * options.length);
-  return options[index];
+export function pickRandomIndex(length: number) {
+  return Math.floor(Math.random() * length);
+}
+
+export function pickRandom<const T>(options: readonly [T, ...T[]]) {
+  return options[pickRandomIndex(options.length)];
 }
