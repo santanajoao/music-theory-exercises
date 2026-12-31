@@ -94,13 +94,25 @@ function getAnswerNotations(
   return { answer: primary, alternateAnswer: alternate };
 }
 
-export function drawQuestion(): ToneAndSemitoneQuestion {
+export function getAnswerSemitoneIndex(
+  referenceIndex: number,
+  direction: Direction,
+  semitones: number,
+) {
   const noteCount = CHROMATIC_NOTES.length;
-  const referenceIndex = pickRandomIndex(noteCount);
+  const offset = direction === DIRECTION.UP ? semitones : -semitones;
+  return (referenceIndex + offset + noteCount) % noteCount;
+}
+
+export function drawQuestion(): ToneAndSemitoneQuestion {
+  const referenceIndex = pickRandomIndex(CHROMATIC_NOTES.length);
   const semitones = pickRandom([1, 2]);
   const direction = pickRandom([DIRECTION.UP, DIRECTION.DOWN]);
-  const offset = direction === DIRECTION.UP ? semitones : -semitones;
-  const answerSemitoneIndex = (referenceIndex + offset + noteCount) % noteCount;
+  const answerSemitoneIndex = getAnswerSemitoneIndex(
+    referenceIndex,
+    direction,
+    semitones,
+  );
 
   const reference = pickReferenceNotation(CHROMATIC_NOTES[referenceIndex]);
   const preferFlat = prefersFlat(reference, direction, semitones);
