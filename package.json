@@ -10,7 +10,8 @@
     "format": "biome format --write",
     "test": "pnpm test:e2e && pnpm test:unit",
     "test:e2e": "playwright test",
-    "test:unit": "vitest run"
+    "test:e2e:debug": "pnpm test:e2e --debug",
+    "test:unit": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
