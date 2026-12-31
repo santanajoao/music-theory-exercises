@@ -20,7 +20,7 @@ const exercises = [
     ),
   },
   {
-    title: "Suba ou desça um tom ou semitom",
+    title: "Suba ou desça semitons",
     description:
       "Encontre a nota que está um tom ou um semitom acima ou abaixo da nota sorteada.",
     href: ROUTES.TONE_AND_SEMITONE,

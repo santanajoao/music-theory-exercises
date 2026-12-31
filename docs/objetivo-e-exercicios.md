@@ -36,7 +36,7 @@ até agora são:
 | Tema | Exercício | O que pratica |
 | --- | --- | --- |
 | Notas | Ordem das notas naturais | Recuperar a ordem das notas naturais |
-| Notas | Suba ou desça um tom ou semitom | Encontrar uma nota a partir de uma distância e direção |
+| Notas | Suba ou desça semitons | Encontrar uma nota a partir de uma distância e direção |
 | Acordes | Montar e tocar acordes | Tocar acordes sorteados e mudar entre eles |
 
 ### Itens musicais
@@ -109,7 +109,7 @@ Este exercício é sobre a ordem dos nomes das notas naturais. O passo pode ser
 um tom ou um semitom conforme as notas vizinhas; a pergunta não pede uma
 distância fixa.
 
-### Exercício: suba ou desça um tom ou semitom
+### Exercício: suba ou desça semitons
 
 #### Objetivo
 
