@@ -32,3 +32,13 @@ test("abre a configuração do exercício pela lista de acordes", async ({
 
   await expect(page).toHaveURL("/acordes/montar-e-trocar/configurar");
 });
+
+test("abre a configuração de Qual é a tríade? pela lista de acordes", async ({
+  page,
+}) => {
+  await page
+    .getByRole("link", { name: "Praticar: Qual é a tríade?", exact: true })
+    .click();
+
+  await expect(page).toHaveURL("/acordes/qual-e-a-triade/configurar");
+});

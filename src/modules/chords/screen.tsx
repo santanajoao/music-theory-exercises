@@ -1,6 +1,7 @@
-import { Piano } from "lucide-react";
+import { ListMusic, Piano } from "lucide-react";
 import { ExerciseList } from "@/modules/exercises/components/exercise-list";
 import { NoteChip } from "@/modules/exercises/components/note-chip";
+import { PianoExercisePreview } from "@/modules/exercises/components/piano-exercise-preview";
 import { ROUTES } from "@/modules/shared/constants/routes";
 
 const exercises = [
@@ -21,6 +22,14 @@ const exercises = [
         <NoteChip>G+</NoteChip>
       </>
     ),
+  },
+  {
+    title: "Qual é a tríade?",
+    description:
+      "Veja três notas destacadas no teclado e digite a cifra da tríade formada.",
+    href: ROUTES.IDENTIFY_TRIAD_SETTINGS,
+    icon: ListMusic,
+    example: <PianoExercisePreview highlightedKeys={["C", "E", "G"]} />,
   },
 ];
 

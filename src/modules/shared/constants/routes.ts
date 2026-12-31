@@ -7,4 +7,5 @@ export const ROUTES = {
   NOTE_ON_KEYBOARD: "/notas/qual-e-a-nota-no-teclado",
   BUILD_AND_SWITCH_CHORDS: "/acordes/montar-e-trocar",
   BUILD_AND_SWITCH_CHORDS_SETTINGS: "/acordes/montar-e-trocar/configurar",
+  IDENTIFY_TRIAD_SETTINGS: "/acordes/qual-e-a-triade/configurar",
 } as const;
