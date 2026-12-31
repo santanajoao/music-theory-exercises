@@ -24,7 +24,7 @@ export function ExerciseList({ title, exercises }: ExerciseListProps) {
       <header className="flex items-center gap-4">
         <Link
           href={ROUTES.THEME_LIST}
-          aria-label="Voltar para os temas"
+          aria-label="Voltar"
           className={buttonVariants({ variant: "outline", size: "icon-lg" })}
         >
           <ArrowLeft aria-hidden="true" />
