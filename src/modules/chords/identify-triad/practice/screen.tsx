@@ -101,7 +101,7 @@ export function IdentifyTriadPracticeScreen() {
               onChange={handleAnswerChange}
               type="text"
               autoComplete="off"
-              autoCapitalize="characters"
+              autoCapitalize="sentences"
               autoCorrect="off"
               spellCheck={false}
               placeholder="Ex: Cm, F#dim ou Csus4"

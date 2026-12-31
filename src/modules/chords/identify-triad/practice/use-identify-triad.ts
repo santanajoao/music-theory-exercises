@@ -1,5 +1,6 @@
 import { type ChangeEvent, type SubmitEvent, useEffect, useState } from "react";
 import { NOTE_FEEDBACK, type NoteFeedback } from "@/modules/notes/constants/note-feedback";
+import { formatNoteInput } from "@/modules/notes/utils/format-note-input";
 import { useIdentifyTriadContext } from "../practice-context";
 import { isChordAnswerCorrect } from "../question";
 
@@ -23,7 +24,7 @@ export function useIdentifyTriad() {
   }
 
   function handleAnswerChange(event: ChangeEvent<HTMLInputElement>) {
-    setAnswer(event.currentTarget.value);
+    setAnswer(formatNoteInput(event.currentTarget));
   }
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
