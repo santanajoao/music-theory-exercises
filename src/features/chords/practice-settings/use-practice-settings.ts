@@ -8,7 +8,7 @@ import {
   TEMPO,
   type Tempo,
 } from "../practice-settings";
-import { useChordPracticeSettings } from "../practice-settings-provider";
+import { useChordPracticeContext } from "../practice-provider";
 
 type ChordOption = keyof Pick<
   ChordPracticeSettings,
@@ -20,7 +20,7 @@ function clampSeconds(seconds: number) {
 }
 
 export function usePracticeSettings() {
-  const { settings, setSettings } = useChordPracticeSettings();
+  const { settings, setSettings } = useChordPracticeContext();
   const [customSecondsInput, setCustomSecondsInput] = useState(
     String(settings.customSeconds),
   );
@@ -56,14 +56,14 @@ export function usePracticeSettings() {
   function handleCustomSecondsChange(event: ChangeEvent<HTMLInputElement>) {
     const { value, valueAsNumber } = event.currentTarget;
     setCustomSecondsInput(value);
-    if (event.currentTarget.validity.valid && Number.isInteger(valueAsNumber)) {
-      setCustomSeconds(valueAsNumber);
-    }
+    const isValidSeconds =
+      event.currentTarget.validity.valid && Number.isInteger(valueAsNumber);
+    if (isValidSeconds) setCustomSeconds(valueAsNumber);
   }
 
   function handleCustomSecondsBlur() {
-    const value = customSecondsInput === "" ? settings.customSeconds : seconds;
-    applyCustomSeconds(Math.round(value));
+    const secondsToSave = customSecondsInput === "" ? settings.customSeconds : seconds;
+    applyCustomSeconds(Math.round(secondsToSave));
   }
 
   function decreaseSeconds() {

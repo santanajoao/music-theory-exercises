@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { ChordPracticeSettingsProvider } from "@/features/chords/practice-settings-provider";
+import { ChordPracticeProvider } from "@/features/chords/practice-provider";
 
 interface Props {
   children: ReactNode;
 }
 
 export default function BuildAndSwitchChordsLayout({ children }: Props) {
-  return <ChordPracticeSettingsProvider>{children}</ChordPracticeSettingsProvider>;
+  return <ChordPracticeProvider>{children}</ChordPracticeProvider>;
 }

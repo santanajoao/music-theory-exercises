@@ -38,3 +38,10 @@ export const DEFAULT_CHORD_PRACTICE_SETTINGS: ChordPracticeSettings = {
   includeAccidentals: false,
   includeDiminishedAndAugmented: false,
 };
+
+export function getPracticeIntervalSeconds(settings: ChordPracticeSettings) {
+  if (settings.switchMode === SWITCH_MODE.MANUAL) return null;
+  if (settings.tempo === TEMPO.CUSTOM) return settings.customSeconds;
+
+  return TEMPO_SECONDS[settings.tempo];
+}
