@@ -18,7 +18,7 @@ const themes = [
   },
 ];
 
-export function ThemesScreen() {
+export function ExerciseThemesScreen() {
   return (
     <main className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 pt-8 pb-6">
       <header className="flex flex-col gap-1">

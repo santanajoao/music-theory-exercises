@@ -36,6 +36,6 @@ const exercises = [
   },
 ];
 
-export function NotesScreen() {
+export function NoteExercisesScreen() {
   return <ExerciseList title="Notas › Exercícios" exercises={exercises} />;
 }

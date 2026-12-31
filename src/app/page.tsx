@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ThemesScreen } from "@/features/themes/screen";
+import { ExerciseThemesScreen } from "@/features/exercise-themes/screen";
 
 export const metadata: Metadata = {
   title: "Temas | Prática de teoria musical",
@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <ThemesScreen />;
+  return <ExerciseThemesScreen />;
 }

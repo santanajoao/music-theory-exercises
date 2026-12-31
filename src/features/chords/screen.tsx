@@ -23,6 +23,6 @@ const exercises = [
   },
 ];
 
-export function ChordsScreen() {
+export function ChordExercisesScreen() {
   return <ExerciseList title="Acordes › Exercícios" exercises={exercises} />;
 }
