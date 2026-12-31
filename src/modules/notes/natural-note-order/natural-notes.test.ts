@@ -5,7 +5,7 @@ import {
   getNaturalNoteAnswer,
   getNaturalNoteNotation,
   isNonNaturalNote,
-} from "./question";
+} from "./natural-notes";
 
 test.each([
   { index: 0, reference: "Dó", before: ["Si", "B"], after: ["Ré", "D"] },

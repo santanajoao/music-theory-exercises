@@ -4,11 +4,10 @@ import { normalizeNoteAnswer } from "../utils/normalize-note-answer";
 import { NOTE_FEEDBACK } from "../constants/note-feedback";
 import {
   DIRECTION,
-  drawQuestion,
   getNaturalNoteNotation,
   isNonNaturalNote,
-  type NaturalNoteOrderQuestion,
-} from "./question";
+} from "./natural-notes";
+import { drawQuestion, type NaturalNoteOrderQuestion } from "./question";
 
 export const NATURAL_NOTE_FEEDBACK = {
   ...NOTE_FEEDBACK,

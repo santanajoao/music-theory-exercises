@@ -1,16 +1,17 @@
 import { type ChangeEvent, type SubmitEvent, useEffect, useState } from "react";
-import { formatNoteInput } from "../utils/format-note-input";
-import { normalizeNoteAnswer } from "../utils/normalize-note-answer";
 import { NOTE_FEEDBACK, type NoteFeedback } from "../constants/note-feedback";
+import { getSemitoneIndexForAnswer } from "../utils/chromatic-notes";
+import { formatNoteInput } from "../utils/format-note-input";
 import {
   DIRECTION,
   drawQuestion,
-  getSemitoneIndexForAnswer,
   type ToneAndSemitoneQuestion,
 } from "./question";
 
 export function useToneAndSemitone() {
-  const [question, setQuestion] = useState<ToneAndSemitoneQuestion | null>(null);
+  const [question, setQuestion] = useState<ToneAndSemitoneQuestion | null>(
+    null,
+  );
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<NoteFeedback>(NOTE_FEEDBACK.IDLE);
   const isUp = question?.direction === DIRECTION.UP;
@@ -36,12 +37,9 @@ export function useToneAndSemitone() {
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!question || isAnswerKnown) return;
+    if (!question || isAnswerKnown || !answer) return;
 
-    const normalizedAnswer = normalizeNoteAnswer(answer);
-    if (!normalizedAnswer) return;
-
-    const submittedSemitoneIndex = getSemitoneIndexForAnswer(normalizedAnswer);
+    const submittedSemitoneIndex = getSemitoneIndexForAnswer(answer);
     if (submittedSemitoneIndex === undefined) {
       setFeedback(NOTE_FEEDBACK.INVALID);
       return;

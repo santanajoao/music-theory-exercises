@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const exercises = [
   { name: "Ordem das notas naturais", path: "/notas/nota-antes-ou-depois" },
   { name: "Suba ou desça semitons", path: "/notas/tom-ou-semitom" },
-  { name: "Qual é a nota? (Piano)", path: "/notas/qual-e-a-nota-no-teclado" },
+  { name: "Qual é a nota? (Piano)", path: "/notas/qual-nota-piano" },
   { name: "Qual é a nota? (Violão)", path: "/notas/qual-e-a-nota-no-violao" },
 ];
 
