@@ -126,7 +126,6 @@ valores arbitrários de `border-radius` pelos componentes.
 
 - **Inter** é carregada como `--font-sans` e é a família sans usada pelo tema.
 - **Geist Mono** é carregada como `--font-geist-mono` para conteúdo monoespaçado.
-- **Geist Sans** também é carregada como `--font-geist-sans` no layout.
 
 As fontes são configuradas em `src/app/layout.tsx`; os tokens de fonte usados
 pelo Tailwind estão em `src/app/globals.css`. Ao mudar a tipografia, atualizar
