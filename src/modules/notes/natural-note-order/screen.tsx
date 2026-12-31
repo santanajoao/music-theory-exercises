@@ -14,7 +14,7 @@ import { NoteAnswerFeedback } from "../components/note-answer-feedback";
 import { NATURAL_NOTE_FEEDBACK, useNaturalNoteOrder } from "./use-natural-note-order";
 
 const ERROR_MESSAGES = {
-  [NATURAL_NOTE_FEEDBACK.INVALID]: "Ops, essa não parece ser uma nota. Confira o que você digitou.",
+  [NATURAL_NOTE_FEEDBACK.INVALID]: "Ops, essa não parece ser uma nota aceita. Confira o que você digitou.",
   [NATURAL_NOTE_FEEDBACK.NOT_NATURAL]: "Considere apenas as notas naturais.",
   [NATURAL_NOTE_FEEDBACK.INCORRECT]: "Resposta incorreta. Tente outra vez ou veja a resposta.",
   [NATURAL_NOTE_FEEDBACK.IDLE]: null,

@@ -116,7 +116,7 @@ test("avisa que a resposta digitada não é uma nota", async ({ page }) => {
 
   await expect(
     page.getByText(
-      "Ops, essa não parece ser uma nota. Confira o que você digitou.",
+      "Ops, essa não parece ser uma nota aceita. Confira o que você digitou.",
     ),
   ).toBeVisible();
   await expect(getAnswerInput(page)).toBeEnabled();

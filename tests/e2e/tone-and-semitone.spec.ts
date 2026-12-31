@@ -87,7 +87,7 @@ test("avisa quando a resposta digitada não é uma nota", async ({ page }) => {
   await submitAnswer(page, "xyz");
 
   await expect(page.getByRole("status")).toHaveText(
-    "Ops, essa não parece ser uma nota. Confira o que você digitou.",
+    "Ops, essa não parece ser uma nota aceita. Confira o que você digitou.",
   );
   await expect(getAnswerInput(page)).toBeEditable();
   await expect(page.getByRole("button", { name: "Responder" })).toBeEnabled();

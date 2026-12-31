@@ -111,7 +111,7 @@ test("distingue texto inválido de nota incorreta e permite corrigir a resposta"
 
   await submitAnswer(page, "xyz");
   await expect(page.getByRole("status")).toContainText(
-    "essa não parece ser uma nota",
+    "essa não parece ser uma nota aceita",
   );
   await expect(page.getByRole("button", { name: "Ver resposta" })).toBeHidden();
   await expect(getAnswerInput(page)).toBeEditable();

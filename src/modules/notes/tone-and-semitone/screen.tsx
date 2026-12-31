@@ -18,7 +18,7 @@ import type { ToneAndSemitoneQuestion } from "./question";
 import { useToneAndSemitone } from "./use-tone-and-semitone";
 
 const ERROR_MESSAGES = {
-  [NOTE_FEEDBACK.INVALID]: "Ops, essa não parece ser uma nota. Confira o que você digitou.",
+  [NOTE_FEEDBACK.INVALID]: "Ops, essa não parece ser uma nota aceita. Confira o que você digitou.",
   [NOTE_FEEDBACK.INCORRECT]: "Resposta incorreta. Tente outra vez ou veja a resposta.",
   [NOTE_FEEDBACK.IDLE]: null,
   [NOTE_FEEDBACK.CORRECT]: null,
