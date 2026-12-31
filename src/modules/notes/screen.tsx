@@ -1,7 +1,8 @@
-import { ArrowLeftRight, MoveVertical, Piano } from "lucide-react";
+import { ArrowLeftRight, MoveVertical, Music2, Piano } from "lucide-react";
 import { ExerciseList } from "@/modules/exercises/components/exercise-list";
 import { NoteChip } from "@/modules/exercises/components/note-chip";
 import { PianoExercisePreview } from "@/modules/exercises/components/piano-exercise-preview";
+import { GuitarExercisePreview } from "@/modules/notes/components/guitar-exercise-preview";
 import { ROUTES } from "@/modules/shared/constants/routes";
 
 const exercises = [
@@ -43,6 +44,14 @@ const exercises = [
     href: ROUTES.NOTE_ON_KEYBOARD,
     icon: Piano,
     example: <PianoExercisePreview highlightedKeys={["E"]} />,
+  },
+  {
+    title: "Qual é a nota? (Violão)",
+    description:
+      "Veja uma nota destacada no braço do violão e digite o nome ou a cifra correspondente.",
+    href: ROUTES.NOTE_ON_GUITAR,
+    icon: Music2,
+    example: <GuitarExercisePreview />,
   },
 ];
 
