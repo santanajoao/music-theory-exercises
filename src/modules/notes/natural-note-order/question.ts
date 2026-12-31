@@ -30,18 +30,25 @@ const naturalNotes: NaturalNote[] = [
   { name: "Si", notation: "B" },
 ];
 
-export function drawQuestion(): NaturalNoteOrderQuestion {
+export function getNaturalNoteAnswer(
+  referenceIndex: number,
+  direction: Direction,
+): NaturalNote {
   const noteCount = naturalNotes.length;
-  const referenceIndex = pickRandomIndex(noteCount);
-  const direction = pickRandom([DIRECTION.BEFORE, DIRECTION.AFTER]);
   const offset = direction === DIRECTION.BEFORE ? -1 : 1;
   const answerIndex = (referenceIndex + offset + noteCount) % noteCount;
+  return naturalNotes[answerIndex];
+}
+
+export function drawQuestion(): NaturalNoteOrderQuestion {
+  const referenceIndex = pickRandomIndex(naturalNotes.length);
+  const direction = pickRandom([DIRECTION.BEFORE, DIRECTION.AFTER]);
   const reference = naturalNotes[referenceIndex];
 
   return {
     direction,
     reference: pickRandomNoteLabel(reference),
-    answer: naturalNotes[answerIndex],
+    answer: getNaturalNoteAnswer(referenceIndex, direction),
   };
 }
 

@@ -25,6 +25,12 @@ async function fixQuestion(page: Page) {
   await expect(page.getByText("Qual nota vem antes de Dó?")).toBeVisible();
 }
 
+async function fixNextQuestion(page: Page) {
+  await page.evaluate(() => {
+    Math.random = () => 0.99;
+  });
+}
+
 async function answerIncorrectly(page: Page) {
   await getAnswerInput(page).fill("Dó");
   await page.getByRole("button", { name: "Responder" }).click();
@@ -32,10 +38,9 @@ async function answerIncorrectly(page: Page) {
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/notas/nota-antes-ou-depois");
-  await readQuestion(page);
 });
 
-test("exibe o título e o link para voltar à lista de notas", async ({
+test("mostra o título do exercício e volta para a lista de notas", async ({
   page,
 }) => {
   await expect(
@@ -56,9 +61,7 @@ test("exibe o título e o link para voltar à lista de notas", async ({
   await expect(page).toHaveURL("/notas");
 });
 
-test("exibe a pergunta e o formulário pronto para responder", async ({
-  page,
-}) => {
+test("mostra a direção e habilita o campo de resposta", async ({ page }) => {
   const { direction } = await readQuestion(page);
   const directionLabel = direction === "antes" ? "Antes" : "Depois";
   await expect(page.getByText(directionLabel, { exact: true })).toBeVisible();
@@ -69,43 +72,45 @@ test("exibe a pergunta e o formulário pronto para responder", async ({
   await expect(page.getByRole("status")).toHaveCount(0);
 });
 
-test("sorteia nota de referência e direção antes/depois", async ({ page }) => {
+test("sorteia notas diferentes e perguntas de antes e depois", async ({
+  page,
+}) => {
+  const maxDraws = 20;
   const directions = new Set<string>();
-  const references = new Set<string>();
+  const names = new Set<string>();
+  const notations = new Set<string>();
+  let drawCount = 0;
+  let hasDifferentNotes = false;
 
-  for (let attempt = 0; attempt < 15; attempt++) {
-    const question = await readQuestion(page);
-    directions.add(question.direction);
-    references.add(question.reference);
+  while (drawCount < maxDraws) {
+    if (drawCount > 0) await page.reload();
 
-    if (
-      directions.has("antes") &&
-      directions.has("depois") &&
-      references.size >= 2
-    ) {
-      break;
-    }
+    const { direction, reference } = await readQuestion(page);
+    directions.add(direction);
+    const labels = /^[A-G]$/u.test(reference) ? notations : names;
+    labels.add(reference);
+    drawCount += 1;
 
-    if (attempt < 14) {
-      await page.reload();
-    }
+    hasDifferentNotes = names.size > 1 || notations.size > 1;
+    if (directions.size === 2 && hasDifferentNotes) break;
   }
 
+  console.log(`Sorteios observados: ${drawCount}`);
   expect(directions.has("antes")).toBe(true);
   expect(directions.has("depois")).toBe(true);
-  expect(references.size).toBeGreaterThanOrEqual(2);
+  expect(hasDifferentNotes).toBe(true);
 });
 
-test("permite digitar no campo de resposta", async ({ page }) => {
+test("remove espaços e capitaliza a primeira letra ao digitar", async ({
+  page,
+}) => {
   const input = getAnswerInput(page);
   await expect(input).toBeEnabled();
   await input.fill("  dó ");
   await expect(input).toHaveValue("Dó");
 });
 
-test("mostra mensagem quando o texto digitado não é uma nota", async ({
-  page,
-}) => {
+test("avisa que a resposta digitada não é uma nota", async ({ page }) => {
   await getAnswerInput(page).fill("xyz");
   await page.getByRole("button", { name: "Responder" }).click();
 
@@ -119,7 +124,7 @@ test("mostra mensagem quando o texto digitado não é uma nota", async ({
   await expect(page.getByRole("button", { name: "Próxima" })).toHaveCount(0);
 });
 
-test("mostra mensagem quando a nota digitada não é natural", async ({
+test("pede uma nota natural ao receber uma nota com acidente", async ({
   page,
 }) => {
   await getAnswerInput(page).fill("C#");
@@ -133,9 +138,7 @@ test("mostra mensagem quando a nota digitada não é natural", async ({
   await expect(page.getByRole("button", { name: "Próxima" })).toHaveCount(0);
 });
 
-test("mostra mensagem para resposta incorreta e oferece ver resposta", async ({
-  page,
-}) => {
+test("aceita a resposta certa em uma segunda tentativa", async ({ page }) => {
   await fixQuestion(page);
   await answerIncorrectly(page);
 
@@ -145,12 +148,18 @@ test("mostra mensagem para resposta incorreta e oferece ver resposta", async ({
   await expect(
     page.getByRole("button", { name: "Ver resposta" }),
   ).toBeVisible();
-  await expect(getAnswerInput(page)).toBeEnabled();
-  await expect(page.getByRole("button", { name: "Responder" })).toBeVisible();
+  await expect(getAnswerInput(page)).toBeEditable();
+  const respondButton = page.getByRole("button", { name: "Responder" });
+  await expect(respondButton).toBeVisible();
   await expect(page.getByRole("button", { name: "Próxima" })).toHaveCount(0);
+
+  await getAnswerInput(page).fill("Si");
+  await respondButton.click();
+
+  await expect(page.getByRole("status")).toHaveText("Correto! Si (B).");
 });
 
-test("revela a resposta esperada ao clicar em ver resposta", async ({
+test("revela a nota esperada, foca Próxima e permite avançar", async ({
   page,
 }) => {
   await fixQuestion(page);
@@ -167,11 +176,18 @@ test("revela a resposta esperada ao clicar em ver resposta", async ({
   await expect(page.getByRole("button", { name: "Ver resposta" })).toHaveCount(
     0,
   );
+
+  await fixNextQuestion(page);
+  await nextButton.click();
+
+  await expect(page.getByText("Qual nota vem depois de B?")).toBeVisible();
+  await expect(getAnswerInput(page)).toBeEditable();
+  await expect(getAnswerInput(page)).toHaveValue("");
+  await expect(page.getByRole("status")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Responder" })).toBeEnabled();
 });
 
-test("aceita a resposta correta, foca próxima e limpa a questão ao avançar", async ({
-  page,
-}) => {
+test("aceita nome e cifra e foca Próxima ao acertar", async ({ page }) => {
   await fixQuestion(page);
   await getAnswerInput(page).fill("Si");
   await page.getByRole("button", { name: "Responder" }).click();
@@ -183,10 +199,15 @@ test("aceita a resposta correta, foca próxima e limpa a questão ao avançar", 
   await expect(nextButton).toBeVisible();
   await expect(nextButton).toBeFocused();
 
+  await fixNextQuestion(page);
   await nextButton.click();
+
+  await expect(page.getByText("Qual nota vem depois de B?")).toBeVisible();
   await expect(getAnswerInput(page)).toBeEditable();
   await expect(getAnswerInput(page)).toHaveValue("");
-  await expect(page.getByText("Correto! Si (B).")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Responder" })).toBeVisible();
-  await expect(page.getByText("Qual nota vem antes de Dó?")).toBeVisible();
+  await expect(page.getByRole("status")).toBeHidden();
+
+  await getAnswerInput(page).fill("C");
+  await page.getByRole("button", { name: "Responder" }).click();
+  await expect(page.getByRole("status")).toHaveText("Correto! Dó (C).");
 });
