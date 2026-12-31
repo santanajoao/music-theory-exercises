@@ -8,5 +8,6 @@ export const ROUTES = {
   NOTE_ON_GUITAR: "/notas/qual-e-a-nota-no-violao",
   BUILD_AND_SWITCH_CHORDS: "/acordes/montar-e-trocar",
   BUILD_AND_SWITCH_CHORDS_SETTINGS: "/acordes/montar-e-trocar/configurar",
-  IDENTIFY_TRIAD_SETTINGS: "/acordes/qual-e-a-triade/configurar",
+  IDENTIFY_TRIAD: "/acordes/qual-triade",
+  IDENTIFY_TRIAD_SETTINGS: "/acordes/qual-triade/configurar",
 } as const;

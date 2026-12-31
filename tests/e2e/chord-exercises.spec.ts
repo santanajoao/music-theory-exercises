@@ -40,5 +40,5 @@ test("abre a configuração de Qual é a tríade? pela lista de acordes", async 
     .getByRole("link", { name: "Praticar: Qual é a tríade?", exact: true })
     .click();
 
-  await expect(page).toHaveURL("/acordes/qual-e-a-triade/configurar");
+  await expect(page).toHaveURL("/acordes/qual-triade/configurar");
 });

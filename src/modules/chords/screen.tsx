@@ -29,7 +29,7 @@ const exercises = [
       "Veja três notas destacadas no teclado e digite a cifra da tríade formada.",
     href: ROUTES.IDENTIFY_TRIAD_SETTINGS,
     icon: ListMusic,
-    example: <PianoExercisePreview highlightedKeys={["C", "E", "G"]} />,
+    example: <PianoExercisePreview range="C1-G2" highlightedKeys={["C1", "E1", "G1"]} />,
   },
 ];
 

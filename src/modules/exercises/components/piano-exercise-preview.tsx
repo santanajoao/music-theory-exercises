@@ -3,14 +3,16 @@ import { PianoKeyboard } from "@/modules/exercises/components/piano-keyboard";
 
 interface PianoExercisePreviewProps {
   highlightedKeys: readonly string[];
+  range?: "one-octave" | "C1-G2";
 }
 
 export function PianoExercisePreview({
   highlightedKeys,
+  range = "one-octave",
 }: PianoExercisePreviewProps) {
   return (
     <>
-      <PianoKeyboard mode="preview" highlightedKeys={highlightedKeys} />
+      <PianoKeyboard mode="preview" range={range} highlightedKeys={highlightedKeys} />
       <span>→</span>
       <NoteChip>?</NoteChip>
     </>

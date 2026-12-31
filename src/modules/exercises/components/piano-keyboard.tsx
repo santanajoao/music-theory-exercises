@@ -5,7 +5,7 @@ interface KeyPair {
   black?: string;
 }
 
-const KEY_PAIRS: readonly KeyPair[] = [
+const ONE_OCTAVE_KEY_PAIRS: readonly KeyPair[] = [
   { white: "C", black: "C#" },
   { white: "D", black: "D#" },
   { white: "E" },
@@ -15,29 +15,61 @@ const KEY_PAIRS: readonly KeyPair[] = [
   { white: "B" },
 ];
 
+const EXTENDED_KEY_PAIRS: readonly KeyPair[] = [
+  ...ONE_OCTAVE_KEY_PAIRS.map((key) => ({
+    white: `${key.white}1`,
+    black: key.black ? `${key.black}1` : undefined,
+  })),
+  { white: "C2", black: "C#2" },
+  { white: "D2", black: "D#2" },
+  { white: "E2" },
+  { white: "F2", black: "F#2" },
+  { white: "G2" },
+];
+
+type KeyboardRange = "one-octave" | "C1-G2";
+
 interface PianoKeyboardProps {
   highlightedKeys: readonly string[];
   mode: "preview" | "exercise";
+  range?: KeyboardRange;
 }
 
-function describeHighlightedKey(notation: string | undefined) {
+function describeHighlightedKey(
+  highlightedKeys: readonly string[],
+  keyPairs: readonly KeyPair[],
+) {
+  if (highlightedKeys.length !== 1) return;
+  const [notation] = highlightedKeys;
   if (!notation) return;
 
-  const whiteKeyIndex = KEY_PAIRS.findIndex(({ white }) => white === notation);
+  const whiteKeyIndex = keyPairs.findIndex(({ white }) => white === notation);
   if (whiteKeyIndex !== -1) {
     return `Tecla branca destacada na posição ${whiteKeyIndex + 1}, contando da esquerda para a direita.`;
   }
 
-  const blackKeyIndex = KEY_PAIRS.findIndex(({ black }) => black === notation);
+  const blackKeyIndex = keyPairs.findIndex(({ black }) => black === notation);
   if (blackKeyIndex !== -1) {
     return `Tecla preta destacada entre as teclas brancas ${blackKeyIndex + 1} e ${blackKeyIndex + 2}, contando da esquerda para a direita.`;
   }
 }
 
-export function PianoKeyboard({ highlightedKeys, mode }: PianoKeyboardProps) {
+function isKeyHighlighted(highlightedKeys: readonly string[], keyId: string) {
+  return highlightedKeys.some(
+    (highlightedKey) =>
+      highlightedKey === keyId || highlightedKey === keyId.replace(/\d+$/u, ""),
+  );
+}
+
+export function PianoKeyboard({
+  highlightedKeys,
+  mode,
+  range = "one-octave",
+}: PianoKeyboardProps) {
   const isExercise = mode === "exercise";
+  const keyPairs = range === "C1-G2" ? EXTENDED_KEY_PAIRS : ONE_OCTAVE_KEY_PAIRS;
   const description = isExercise
-    ? describeHighlightedKey(highlightedKeys[0])
+    ? describeHighlightedKey(highlightedKeys, keyPairs)
     : undefined;
 
   return (
@@ -47,14 +79,15 @@ export function PianoKeyboard({ highlightedKeys, mode }: PianoKeyboardProps) {
         aria-label="Teclado de piano"
         aria-describedby={description ? "piano-key-description" : undefined}
         className={cn(
-          "isolate grid grid-cols-7 divide-x divide-border overflow-hidden rounded-sm border border-border bg-card",
+          "isolate grid divide-x divide-border overflow-hidden rounded-sm border border-border bg-card",
+          keyPairs.length === 7 ? "grid-cols-7" : "grid-cols-12",
           isExercise ? "h-32 w-full" : "h-10 w-36 shrink-0",
         )}
       >
-        {KEY_PAIRS.map(({ white, black }) => {
-          const isWhiteHighlighted = highlightedKeys.includes(white);
+        {keyPairs.map(({ white, black }) => {
+          const isWhiteHighlighted = isKeyHighlighted(highlightedKeys, white);
           const isBlackHighlighted = black
-            ? highlightedKeys.includes(black)
+            ? isKeyHighlighted(highlightedKeys, black)
             : false;
 
           return (
