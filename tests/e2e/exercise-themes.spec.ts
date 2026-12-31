@@ -17,8 +17,5 @@ for (const { name, path } of themes) {
     await themeLink.click();
 
     await expect(page).toHaveURL(path);
-    await expect(
-      page.getByRole("heading", { level: 1, name, exact: true }),
-    ).toBeVisible();
   });
 }

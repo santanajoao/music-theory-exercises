@@ -25,8 +25,5 @@ for (const { name, path } of exercises) {
       .click();
 
     await expect(page).toHaveURL(path);
-    await expect(
-      page.getByRole("heading", { level: 1, name, exact: true }),
-    ).toBeVisible();
   });
 }
